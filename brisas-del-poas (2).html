@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brisas del Poás — Condominio residencial en Alajuela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest-deep:#152A22;
+    --forest:#254A3A;
+    --forest-mid:#2F5C46;
+    --sage:#8FAE9B;
+    --sage-light:#DCE8E0;
+    --gold:#C6A15B;
+    --gold-light:#E4CA92;
+    --cream:#FBF8F2;
+    --cream-2:#F3EEE3;
+    --text-dark:#1D2A24;
+    --text-muted:#5C6B62;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Jost',sans-serif; color:var(--text-dark); background:var(--cream); line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Cormorant Garamond',serif; font-weight:600; line-height:1.1;}
+  a{text-decoration:none; color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  .eyebrow{font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:14px;}
+  section{padding:110px 0;}
+  em{font-style:italic; color:var(--gold);}
+
+  /* NAV */
+  header{position:fixed; top:0; left:0; right:0; z-index:200; background:rgba(21,42,34,0.92); backdrop-filter:blur(6px); transition:background .3s;}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:20px 32px; max-width:1180px; margin:0 auto;}
+  .logo{color:var(--white); font-family:'Cormorant Garamond',serif; font-size:1.4rem; letter-spacing:0.05em;}
+  .logo em{font-style:italic; color:var(--gold-light);}
+  .navlinks{display:flex; align-items:center; gap:34px; font-size:0.85rem; letter-spacing:0.03em; color:var(--sage-light);}
+  .navlinks a:hover{color:var(--gold-light);}
+  .nav-cta{background:var(--gold); color:var(--forest-deep); padding:11px 24px; border-radius:2px; font-weight:500; font-size:0.8rem; letter-spacing:0.05em;}
+  .nav-cta:hover{background:var(--gold-light);}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer;}
+  .burger span{width:24px; height:2px; background:var(--white);}
+
+  /* HERO */
+  .hero{position:relative; min-height:100vh; display:flex; align-items:flex-end; color:var(--white); overflow:hidden;
+    background:
+      linear-gradient(180deg, rgba(15,30,24,0.35) 0%, rgba(15,30,24,0.55) 60%, rgba(15,30,24,0.92) 100%),
+      linear-gradient(120deg, #2F5C46 0%, #254A3A 45%, #152A22 100%);
+  }
+  .hero-mountains{position:absolute; bottom:0; left:0; right:0; opacity:0.5;}
+  .hero-content{position:relative; z-index:2; padding:0 32px 90px; max-width:1180px; margin:0 auto; width:100%;}
+  .hero-eyebrow{font-size:0.78rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold-light); margin-bottom:20px;}
+  .hero h1{font-size:clamp(2.6rem, 6vw, 5.2rem); max-width:820px; margin-bottom:20px; font-weight:500;}
+  .hero p.sub{font-size:1.15rem; color:var(--sage-light); max-width:560px; font-weight:300; margin-bottom:40px;}
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:60px;}
+  .btn-primary{background:var(--gold); color:var(--forest-deep); padding:16px 34px; font-weight:500; letter-spacing:0.03em; border-radius:2px; font-size:0.92rem;}
+  .btn-primary:hover{background:var(--gold-light);}
+  .btn-outline{border:1px solid rgba(255,255,255,0.4); color:var(--white); padding:16px 34px; border-radius:2px; font-size:0.92rem; letter-spacing:0.03em;}
+  .btn-outline:hover{border-color:var(--gold-light); color:var(--gold-light);}
+  .hero-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:1px solid rgba(255,255,255,0.18); padding-top:30px;}
+  .hstat{padding-right:20px;}
+  .hstat .num{font-family:'Cormorant Garamond',serif; font-size:2.4rem; color:var(--gold-light); font-weight:600;}
+  .hstat .label{font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--sage-light); margin-top:4px;}
+
+  /* SECTION HEADERS */
+  .section-head{max-width:640px; margin-bottom:60px;}
+  .section-head h2{font-size:clamp(2rem,4vw,2.9rem); color:var(--forest-deep);}
+  .section-head p{color:var(--text-muted); font-size:1.02rem; margin-top:16px; font-weight:300;}
+
+  /* PROYECTO */
+  .proyecto{background:var(--cream);}
+  .proyecto-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+  .proyecto-visual{aspect-ratio:4/5; border-radius:4px; overflow:hidden; position:relative;
+    background:linear-gradient(160deg,#3E6B52,#254A3A 55%,#152A22);}
+  .proyecto-visual svg{width:100%; height:100%;}
+  .proyecto-features{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:36px;}
+  .feature{border-left:2px solid var(--gold); padding-left:16px;}
+  .feature h4{font-size:1.2rem; color:var(--forest-deep); margin-bottom:6px;}
+  .feature p{font-size:0.88rem; color:var(--text-muted); font-weight:300;}
+
+  /* LOTES */
+  .lotes{background:var(--forest-deep); color:var(--white);}
+  .lotes .section-head h2{color:var(--white);}
+  .lotes .section-head p{color:var(--sage-light);}
+  .progress-wrap{margin-bottom:56px;}
+  .progress-label{display:flex; justify-content:space-between; font-size:0.85rem; color:var(--sage-light); margin-bottom:10px; letter-spacing:0.02em;}
+  .progress-bar{height:6px; background:rgba(255,255,255,0.12); border-radius:4px; overflow:hidden;}
+  .progress-fill{height:100%; width:38%; background:linear-gradient(90deg,var(--gold),var(--gold-light));}
+  .lote-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .lote-card{background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); padding:30px 24px; border-radius:3px; transition:border-color .25s, background .25s;}
+  .lote-card:hover{border-color:var(--gold); background:rgba(255,255,255,0.07);}
+  .lote-card .tipo{font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold-light); margin-bottom:14px;}
+  .lote-card .medida{font-family:'Cormorant Garamond',serif; font-size:2rem; margin-bottom:6px;}
+  .lote-card .frente{font-size:0.82rem; color:var(--sage-light); margin-bottom:20px; font-weight:300;}
+  .lote-card .disp{font-size:0.78rem; color:var(--sage-light); padding-top:16px; border-top:1px solid rgba(255,255,255,0.12);}
+  .lote-card .disp b{color:var(--gold-light); font-weight:500;}
+
+  /* AMENIDADES */
+  .amenidades{background:var(--cream-2);}
+  .amen-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--sage-light);}
+  .amen-card{background:var(--cream-2); padding:44px 32px; transition:background .25s;}
+  .amen-card:hover{background:var(--white);}
+  .amen-icon{width:44px; height:44px; margin-bottom:20px;}
+  .amen-card h4{font-size:1.25rem; color:var(--forest-deep); margin-bottom:8px;}
+  .amen-card p{font-size:0.85rem; color:var(--text-muted); font-weight:300;}
+
+  /* SIMULADOR */
+  .simulador{background:var(--forest); color:var(--white); position:relative; overflow:hidden;}
+  .simulador .section-head h2{color:var(--white);}
+  .simulador .section-head p{color:var(--sage-light);}
+  .sim-box{background:rgba(0,0,0,0.18); border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:44px; display:grid; grid-template-columns:1fr 1fr; gap:44px;}
+  .sim-controls h4{font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-light); margin:22px 0 12px; }
+  .sim-controls h4:first-child{margin-top:0;}
+  .chip-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .chip{padding:10px 18px; border:1px solid rgba(255,255,255,0.3); border-radius:30px; font-size:0.82rem; cursor:pointer; transition:all .2s; background:transparent; color:var(--white);}
+  .chip.active{background:var(--gold); border-color:var(--gold); color:var(--forest-deep); font-weight:500;}
+  .sim-scene{border-radius:4px; overflow:hidden; background:linear-gradient(180deg,#4A7A9C,#8FAE9B 55%,#3E6B52); min-height:280px; position:relative;}
+  #sceneCanvas{width:100%; height:100%; display:block;}
+  .sim-story{margin-top:18px; font-size:0.92rem; color:var(--sage-light); font-weight:300; font-style:italic; min-height:44px;}
+
+  /* MAPA / UBICACIÓN */
+  .ubicacion{background:var(--cream);}
+  .ubi-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px;}
+  .map-frame{border-radius:4px; overflow:hidden; min-height:420px; border:1px solid var(--sage-light);}
+  .map-frame iframe{width:100%; height:100%; min-height:420px; border:0;}
+  .poi-panel{background:var(--cream-2); border-radius:4px; padding:28px; max-height:420px; overflow-y:auto;}
+  .poi-filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;}
+  .poi-filter{font-size:0.72rem; padding:7px 14px; border-radius:20px; border:1px solid var(--sage); color:var(--forest); cursor:pointer; background:transparent;}
+  .poi-filter.active{background:var(--forest); color:var(--white); border-color:var(--forest);}
+  .poi-item{display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--sage-light); font-size:0.86rem;}
+  .poi-item .nm{color:var(--text-dark);}
+  .poi-item .dist{color:var(--gold); font-weight:500; white-space:nowrap; margin-left:12px;}
+
+  /* CONTACTO */
+  .contacto{background:var(--forest-deep); color:var(--white);}
+  .contacto .section-head h2{color:var(--white);}
+  .contacto .section-head p{color:var(--sage-light);}
+  .contacto-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  input, select, textarea{width:100%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.2); color:var(--white); padding:14px 16px; border-radius:2px; font-family:'Jost',sans-serif; font-size:0.9rem;}
+  input::placeholder, textarea::placeholder{color:rgba(255,255,255,0.4);}
+  textarea{grid-column:1/-1; min-height:100px; resize:vertical;}
+  .form-row.full{grid-template-columns:1fr;}
+  .contacto-info{border-left:1px solid rgba(255,255,255,0.15); padding-left:44px;}
+  .cinfo-item{margin-bottom:30px;}
+  .cinfo-item .lbl{font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold-light); margin-bottom:6px;}
+  .cinfo-item .val{font-size:1.15rem; font-family:'Cormorant Garamond',serif;}
+
+  footer{background:#0F1E17; color:rgba(255,255,255,0.55); padding:36px 0; font-size:0.82rem;}
+  .footer-wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .footer-links{display:flex; gap:24px;}
+
+  @media(max-width:900px){
+    .navlinks{display:none;}
+    .burger{display:flex;}
+    .proyecto-grid, .contacto-grid, .ubi-grid, .sim-box{grid-template-columns:1fr;}
+    .hero-stats{grid-template-columns:repeat(2,1fr); row-gap:24px;}
+    .lote-grid{grid-template-columns:repeat(2,1fr);}
+    .amen-grid{grid-template-columns:repeat(1,1fr);}
+    .contacto-info{border-left:none; padding-left:0; border-top:1px solid rgba(255,255,255,0.15); padding-top:32px;}
+    section{padding:70px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <div class="logo">Brisas del <em>Poás</em></div>
+    <div class="navlinks">
+      <a href="#proyecto">El Proyecto</a>
+      <a href="#lotes">Lotes</a>
+      <a href="#amenidades">Amenidades</a>
+      <a href="#simulador">Tu Hogar</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto" class="nav-cta">Consultar</a>
+    </div>
+    <div class="burger"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <svg class="hero-mountains" viewBox="0 0 1200 300" preserveAspectRatio="none" style="position:absolute;bottom:0;width:100%;height:40%;">
+    <polygon points="0,300 0,180 200,80 420,190 620,60 860,200 1050,110 1200,180 1200,300" fill="#0F1E17" opacity="0.7"/>
+    <polygon points="0,300 0,230 260,150 500,240 760,140 1000,230 1200,190 1200,300" fill="#152A22" opacity="0.85"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Poás · Alajuela · Costa Rica</div>
+    <h1>Vivir rodeado de<br>naturaleza, a minutos<br>de todo.</h1>
+    <p class="sub">Un condominio residencial pensado para quienes buscan aire limpio, espacio verde y tranquilidad, sin alejarse del Valle Central.</p>
+    <div class="hero-ctas">
+      <a href="#lotes" class="btn-primary">Ver lotes disponibles</a>
+      <a href="#contacto" class="btn-outline">Agendar visita</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="num">89</div><div class="label">Lotes totales</div></div>
+      <div class="hstat"><div class="num">34</div><div class="label">Disponibles</div></div>
+      <div class="hstat"><div class="num">40%</div><div class="label">Área verde</div></div>
+      <div class="hstat"><div class="num">9</div><div class="label">Amenidades</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTO -->
+<section class="proyecto" id="proyecto">
+  <div class="wrap">
+    <div class="proyecto-grid">
+      <div class="proyecto-visual">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="500" fill="#152A22"/>
+          <polygon points="0,320 80,220 160,300 240,180 320,280 400,230 400,500 0,500" fill="#254A3A"/>
+          <polygon points="0,380 100,300 220,370 320,290 400,340 400,500 0,500" fill="#2F5C46"/>
+          <circle cx="320" cy="120" r="46" fill="#E4CA92" opacity="0.9"/>
+          <g opacity="0.5" stroke="#8FAE9B" stroke-width="1.5" fill="none">
+            <path d="M40 420 Q60 400 90 415 T150 405"/>
+            <path d="M180 440 Q210 420 250 435 T330 420"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow">El Proyecto</div>
+        <h2 style="font-size:2.4rem;color:var(--forest-deep);margin-bottom:18px;">Un concepto residencial en equilibrio con su entorno</h2>
+        <p style="color:var(--text-muted); font-weight:300; font-size:1rem;">Cada detalle del diseño respeta la topografía natural del terreno, conservando bosque y quebradas mientras integra infraestructura moderna, seguridad y espacios comunes pensados para la vida en comunidad.</p>
+        <div class="proyecto-features">
+          <div class="feature"><h4>40% área verde</h4><p>Zonas de bosque conservado y jardines comunes en todo el condominio.</p></div>
+          <div class="feature"><h4>Seguridad 24/7</h4><p>Control de acceso, circuito cerrado y vigilancia permanente.</p></div>
+          <div class="feature"><h4>Infraestructura lista</h4><p>Calles asfaltadas, electricidad, agua potable y fibra óptica.</p></div>
+          <div class="feature"><h4>Vistas al volcán</h4><p>Lotes con vista privilegiada hacia el Volcán Poás.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOTES -->
+<section class="lotes" id="lotes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Disponibilidad</div>
+      <h2>Lotes disponibles</h2>
+      <p>Cuatro tipos de lote para distintas necesidades, todos con servicios listos para construir.</p>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>34 de 89 lotes disponibles</span><span>38%</span></div>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+    </div>
+    <div class="lote-grid">
+      <div class="lote-card">
+        <div class="tipo">Estándar</div>
+        <div class="medida">300–350 m²</div>
+        <div class="frente">Frente de 12 m</div>
+        <div class="disp">Disponibles: <b>14</b></div>
+      </div>
+      <div class="lote-card">
+        <div class="tipo">Intermedio</div>
+        <div class="medida">351–450 m²</div>
+        <div class="frente">Frente de 14 m</div>
+        <div class="disp">Disponibles: <b>10</b></div>
+      </div>
+      <div class="lote-card">
+        <div class="tipo">Premium</div>
+        <div class="medida">451–600 m²</div>
+        <div class="frente">Frente de 16 m</div>
+        <div class="disp">Disponibles: <b>7</b></div>
+      </div>
+      <div class="lote-card">
+        <div class="tipo">Vista Volcán</div>
+        <div class="medida">500–700 m²</div>
+        <div class="frente">Frente de 18 m</div>
+        <div class="disp">Disponibles: <b>3</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENIDADES -->
+<section class="amenidades" id="amenidades">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Vida en comunidad</div>
+      <h2>Amenidades pensadas para cada día</h2>
+    </div>
+  </div>
+  <div class="amen-grid">
+    <div class="amen-card"><svg class="amen-icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#C6A15B" stroke-width="2"/><path d="M8 28 Q16 22 24 28 T40 28" stroke="#254A3A" stroke-width="2" fill="none"/></svg><h4>Piscina</h4><p>Área de piscina para adultos y niños con deck y sombra natural.</p></div>
+    <div class="amen-card"><svg class="amen-icon" viewBox="0 0 48 48"><rect x="10" y="14" width="28" height="20" rx="2" fill="none" stroke="#C6A15B" stroke-width="2"/><line x1="10" y1="24" x2="38" y2="24" stroke="#254A3A" stroke-width="2"/></svg><h4>Gimnasio</h4><p>Equipado, con vista hacia las zonas verdes del condominio.</p></div>
+    <div class="amen-card"><svg class="amen-icon" viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="16" rx="2" fill="none" stroke="#C6A15B" stroke-width="2"/><line x1="16" y1="18" x2="16" y2="10" stroke="#254A3A" stroke-width="2"/><line x1="32" y1="18" x2="32" y2="10" stroke="#254A3A" stroke-width="2"/></svg><h4>Coworking</h4><p>Espacio de trabajo compartido, ideal para quienes trabajan remoto.</p></div>
+    <div class="amen-card"><svg class="amen-icon" viewBox="0 0 48 48"><circle cx="24" cy="16" r="6" fill="none" stroke="#C6A15B" stroke-width="2"/><path d="M14 34 Q24 22 34 34" fill="none" stroke="#254A3A" stroke-width="2"/></svg><h4>Rancho y BBQ</h4><p>Zona social techada con parrillas para reuniones familiares.</p></div>
+    <div class="amen-card"><svg class="amen-icon" viewBox="0 0 48 48"><circle cx="16" cy="30" r="4" fill="none" stroke="#C6A15B" stroke-width="2"/><circle cx="32" cy="30" r="4" fill="none" stroke="#C6A15B" stroke-width="2"/><path d="M16 26 L24 12 L32 26" fill="none" stroke="#254A3A" stroke-width="2"/></svg><h4>Juegos infantiles</h4><p>Área segura y equipada para los niños del condominio.</p></div>
+    <div class="amen-card"><svg class="amen-icon" viewBox="0 0 48 48"><path d="M10 34 Q24 10 38 34" fill="none" stroke="#C6A15B" stroke-width="2"/><circle cx="24" cy="30" r="3" fill="#254A3A"/></svg><h4>Senderos y parque</h4><p>Rutas peatonales dentro del bosque conservado del proyecto.</p></div>
+    <div class="amen-card"><svg class="amen-icon" viewBox="0 0 48 48"><path d="M18 30 Q12 24 18 18 Q24 24 18 30" fill="none" stroke="#C6A15B" stroke-width="2"/><path d="M30 30 Q24 24 30 18 Q36 24 30 30" fill="none" stroke="#254A3A" stroke-width="2"/></svg><h4>Zona para mascotas</h4><p>Espacio cercado exclusivo para que sus mascotas jueguen libres.</p></div>
+    <div class="amen-card"><svg class="amen-icon" viewBox="0 0 48 48"><path d="M24 8 L28 20 L40 20 L30 28 L34 40 L24 32 L14 40 L18 28 L8 20 L20 20 Z" fill="none" stroke="#C6A15B" stroke-width="1.5"/></svg><h4>Jardines comunes</h4><p>Áreas verdes cuidadas en todo el recorrido del condominio.</p></div>
+    <div class="amen-card"><svg class="amen-icon" viewBox="0 0 48 48"><path d="M24 6 L40 12 V24 Q40 36 24 42 Q8 36 8 24 V12 Z" fill="none" stroke="#C6A15B" stroke-width="2"/></svg><h4>Seguridad 24/7</h4><p>Control de acceso y vigilancia permanente en todo el condominio.</p></div>
+  </div>
+</section>
+
+<!-- SIMULADOR -->
+<section class="simulador" id="simulador">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Imagínese aquí</div>
+      <h2>Así se sentiría su vida en Brisas del Poás</h2>
+      <p>Seleccione su perfil y estilo de vida para ver una escena personalizada.</p>
+    </div>
+    <div class="sim-box">
+      <div class="sim-controls">
+        <h4>Perfil</h4>
+        <div class="chip-row" id="perfilRow">
+          <button class="chip active" data-val="pareja">Pareja joven</button>
+          <button class="chip" data-val="familia">Familia con niños</button>
+          <button class="chip" data-val="adulto">Adulto mayor</button>
+          <button class="chip" data-val="remoto">Trabajo remoto</button>
+        </div>
+        <h4>Estilo de vida</h4>
+        <div class="chip-row" id="estiloRow">
+          <button class="chip active" data-val="naturaleza">Naturaleza</button>
+          <button class="chip" data-val="deporte">Deporte</button>
+          <button class="chip" data-val="social">Socializar</button>
+          <button class="chip" data-val="tranquilidad">Tranquilidad</button>
+        </div>
+        <h4>Momento del día</h4>
+        <div class="chip-row" id="momentoRow">
+          <button class="chip active" data-val="dia">Día</button>
+          <button class="chip" data-val="tarde">Tarde</button>
+          <button class="chip" data-val="noche">Noche</button>
+        </div>
+        <div class="sim-story" id="storyText">Una pareja joven que disfruta del bosque, las mañanas frescas y el silencio de la montaña.</div>
+      </div>
+      <div class="sim-scene"><canvas id="sceneCanvas" width="500" height="320"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section class="ubicacion" id="ubicacion">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Localización</div>
+      <h2>Poás, <em>Alajuela</em></h2>
+      <p>A minutos de las principales vías de acceso al Valle Central, en las faldas del Volcán Poás.</p>
+    </div>
+    <div class="ubi-grid">
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps?q=Po%C3%A1s,Alajuela,Costa%20Rica&output=embed" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <div class="poi-panel">
+        <div class="poi-filters">
+          <button class="poi-filter active" data-cat="todos">Todos</button>
+          <button class="poi-filter" data-cat="educacion">Educación</button>
+          <button class="poi-filter" data-cat="salud">Salud</button>
+          <button class="poi-filter" data-cat="comercio">Comercio</button>
+          <button class="poi-filter" data-cat="transporte">Transporte</button>
+        </div>
+        <div id="poiList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Contacto</div>
+      <h2>Reserve su visita</h2>
+      <p>Complete el formulario y le contactamos para coordinar una visita al condominio.</p>
+    </div>
+    <div class="contacto-grid">
+      <form onsubmit="event.preventDefault(); alert('Gracias, nos pondremos en contacto pronto.');">
+        <div class="form-row">
+          <input type="text" placeholder="Nombre completo" required>
+          <input type="tel" placeholder="Teléfono">
+        </div>
+        <div class="form-row">
+          <input type="email" placeholder="Correo electrónico" required>
+          <select>
+            <option>Tipo de lote de interés</option>
+            <option>Estándar</option>
+            <option>Intermedio</option>
+            <option>Premium</option>
+            <option>Vista Volcán</option>
+          </select>
+        </div>
+        <div class="form-row full">
+          <textarea placeholder="Mensaje (opcional)"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="border:none; cursor:pointer;">Enviar consulta</button>
+      </form>
+      <div class="contacto-info">
+        <div class="cinfo-item"><div class="lbl">WhatsApp</div><div class="val">+506 XXXX-XXXX</div></div>
+        <div class="cinfo-item"><div class="lbl">Correo</div><div class="val">info@brisasdelpoas.com</div></div>
+        <div class="cinfo-item"><div class="lbl">Ubicación</div><div class="val">Poás, Alajuela, Costa Rica</div></div>
+        <div class="cinfo-item"><div class="lbl">Horario de visitas</div><div class="val">Lunes a sábado, 9am – 5pm</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-wrap">
+    <div>Brisas del Poás © 2026. Todos los derechos reservados.</div>
+    <div class="footer-links">
+      <a href="#inicio">Instagram</a>
+      <a href="#inicio">Facebook</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Header background on scroll
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  header.style.background = window.scrollY > 40 ? 'rgba(15,30,24,0.98)' : 'rgba(21,42,34,0.92)';
+});
+
+// POI data
+const poiData = [
+  {name:'Escuela Poás', cat:'educacion', dist:'3.2 km'},
+  {name:'Colegio Técnico Poás', cat:'educacion', dist:'4.0 km'},
+  {name:'EBAIS Poás', cat:'salud', dist:'2.8 km'},
+  {name:'Hospital San Rafael, Alajuela', cat:'salud', dist:'14 km'},
+  {name:'Supermercado local', cat:'comercio', dist:'2.1 km'},
+  {name:'Centro de Alajuela', cat:'comercio', dist:'15 km'},
+  {name:'Parada de autobús', cat:'transporte', dist:'1.5 km'},
+  {name:'Ruta 130 (acceso principal)', cat:'transporte', dist:'0.8 km'},
+  {name:'Aeropuerto Juan Santamaría', cat:'transporte', dist:'22 km'},
+  {name:'San José centro', cat:'comercio', dist:'32 km'},
+];
+const poiList = document.getElementById('poiList');
+function renderPoi(cat){
+  poiList.innerHTML = poiData.filter(p => cat==='todos' || p.cat===cat)
+    .map(p => `<div class="poi-item"><span class="nm">${p.name}</span><span class="dist">${p.dist}</span></div>`).join('');
+}
+renderPoi('todos');
+document.querySelectorAll('.poi-filter').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.poi-filter').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPoi(btn.dataset.cat);
+  });
+});
+
+// Simulador
+const stories = {
+  pareja: {
+    naturaleza:'Una pareja joven que disfruta caminatas al amanecer entre árboles nativos y aire fresco de montaña.',
+    deporte:'Una pareja activa que aprovecha el gimnasio y los senderos para entrenar juntos cada semana.',
+    social:'Una pareja que disfruta reuniones de rancho y BBQ con otros vecinos del condominio los fines de semana.',
+    tranquilidad:'Una pareja que valora el silencio de la montaña y las tardes tranquilas frente al jardín.'
+  },
+  familia:{
+    naturaleza:'Una familia que enseña a sus hijos a reconocer árboles y aves en los senderos del condominio.',
+    deporte:'Una familia activa que combina el parque infantil con tardes de bicicleta por las calles internas.',
+    social:'Una familia que conoce a otras familias vecinas en las tardes de juegos y reuniones comunitarias.',
+    tranquilidad:'Una familia que encuentra en el condominio un lugar seguro y tranquilo para que los niños crezcan.'
+  },
+  adulto:{
+    naturaleza:'Un adulto mayor que disfruta caminatas suaves por los senderos y el aire limpio de la montaña.',
+    deporte:'Un adulto mayor activo que aprovecha el gimnasio con rutinas suaves y regulares.',
+    social:'Un adulto mayor que participa en las reuniones vecinales del rancho social del condominio.',
+    tranquilidad:'Un adulto mayor que valora la seguridad 24/7 y la calma de vivir alejado del ruido urbano.'
+  },
+  remoto:{
+    naturaleza:'Alguien que trabaja remoto y hace pausas para caminar entre el bosque conservado del proyecto.',
+    deporte:'Alguien que trabaja remoto y aprovecha el gimnasio entre reuniones para mantenerse activo.',
+    social:'Alguien que trabaja desde el coworking del condominio y coincide con otros vecinos remotos.',
+    tranquilidad:'Alguien que trabaja remoto y valora la tranquilidad de la montaña para concentrarse mejor.'
+  }
+};
+let perfil='pareja', estilo='naturaleza', momento='dia';
+document.getElementById('perfilRow').addEventListener('click', e=>{
+  if(e.target.classList.contains('chip')){
+    document.querySelectorAll('#perfilRow .chip').forEach(c=>c.classList.remove('active'));
+    e.target.classList.add('active'); perfil=e.target.dataset.val; updateStory(); drawScene();
+  }
+});
+document.getElementById('estiloRow').addEventListener('click', e=>{
+  if(e.target.classList.contains('chip')){
+    document.querySelectorAll('#estiloRow .chip').forEach(c=>c.classList.remove('active'));
+    e.target.classList.add('active'); estilo=e.target.dataset.val; updateStory();
+  }
+});
+document.getElementById('momentoRow').addEventListener('click', e=>{
+  if(e.target.classList.contains('chip')){
+    document.querySelectorAll('#momentoRow .chip').forEach(c=>c.classList.remove('active'));
+    e.target.classList.add('active'); momento=e.target.dataset.val; drawScene();
+  }
+});
+function updateStory(){
+  document.getElementById('storyText').textContent = stories[perfil][estilo];
+}
+
+// Canvas scene
+const canvas = document.getElementById('sceneCanvas');
+const ctx = canvas.getContext('2d');
+function drawScene(){
+  const w=canvas.width, h=canvas.height;
+  let sky1,sky2,ground='#3E6B52';
+  if(momento==='dia'){sky1='#7FB6D9'; sky2='#BFE0E8';}
+  else if(momento==='tarde'){sky1='#E8A87C'; sky2='#F2D6A8';}
+  else {sky1='#0B1A2A'; sky2='#1B3550';}
+  const g = ctx.createLinearGradient(0,0,0,h*0.65);
+  g.addColorStop(0,sky1); g.addColorStop(1,sky2);
+  ctx.fillStyle=g; ctx.fillRect(0,0,w,h*0.65);
+
+  if(momento==='noche'){
+    ctx.fillStyle='#fff';
+    for(let i=0;i<40;i++){
+      ctx.globalAlpha = Math.random()*0.8+0.2;
+      ctx.beginPath(); ctx.arc(Math.random()*w, Math.random()*h*0.5, 1.2, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.fillStyle='#EFE7D0'; ctx.beginPath(); ctx.arc(w*0.8,h*0.15,22,0,7); ctx.fill();
+  } else {
+    ctx.fillStyle= momento==='dia' ? '#FFE9A8' : '#FFC98A';
+    ctx.beginPath(); ctx.arc(w*0.82,h*0.18,26,0,7); ctx.fill();
+  }
+
+  // volcano silhouette
+  ctx.fillStyle= momento==='noche' ? '#0F1E17' : '#2F5C46';
+  ctx.beginPath();
+  ctx.moveTo(0,h*0.5); ctx.lineTo(w*0.28,h*0.28); ctx.lineTo(w*0.42,h*0.5); ctx.closePath(); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(w*0.3,h*0.5); ctx.lineTo(w*0.55,h*0.22); ctx.lineTo(w*0.8,h*0.5); ctx.closePath(); ctx.fill();
+
+  // ground
+  ctx.fillStyle=ground; ctx.fillRect(0,h*0.62,w,h*0.38);
+
+  // trees
+  ctx.fillStyle= momento==='noche' ? '#152A22' : '#254A3A';
+  [ [40,0.78],[90,0.85],[420,0.8],[460,0.9] ].forEach(([x,ratio])=>{
+    const y=h*ratio;
+    ctx.beginPath(); ctx.arc(x,y-30,20,0,7); ctx.fill();
+    ctx.fillRect(x-3,y-14,6,20);
+  });
+
+  // houses
+  const houseColor = momento==='noche' ? '#3B2F22' : '#E8DCC4';
+  [180,260,340].forEach((x,i)=>{
+    const y=h*0.72;
+    ctx.fillStyle=houseColor;
+    ctx.fillRect(x,y,60,36);
+    ctx.beginPath(); ctx.moveTo(x-6,y); ctx.lineTo(x+30,y-22); ctx.lineTo(x+66,y); ctx.closePath();
+    ctx.fillStyle= momento==='noche' ? '#1B302A' : '#8B5E3C'; ctx.fill();
+    ctx.fillStyle= momento==='noche' ? '#F2D98A' : '#5C6B62';
+    ctx.fillRect(x+10,y+8,12,12);
+    ctx.fillRect(x+38,y+8,12,12);
+  });
+
+  // pool hint
+  ctx.fillStyle='#8FCBD9'; ctx.fillRect(w*0.05,h*0.84,90,20);
+
+  // lamps at night
+  if(momento==='noche'){
+    ctx.fillStyle='#F2D98A';
+    [150,260,370].forEach(x=>{
+      ctx.globalAlpha=0.6;
+      ctx.beginPath(); ctx.arc(x,h*0.78,10,0,7); ctx.fill();
+      ctx.globalAlpha=1;
+    });
+  }
+}
+drawScene();
+updateStory();
+</script>
+
+</body>
+</html>
